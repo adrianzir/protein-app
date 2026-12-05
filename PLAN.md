@@ -6,7 +6,7 @@ Registrar comidas por **foto**, **búsqueda** o **código de barras**, y calcula
 ## 2. Stack recomendado
 | Capa | Opción | Motivo |
 |---|---|---|
-| App | **React Native + Expo** (TypeScript) | iOS + Android con un solo código |
+| App | **PWA** (Vite + React + TypeScript) como formato principal; **React Native + Expo** para las tiendas ([Spec 006](specs/006-pwa-plataforma/)) | Se prueba y publica rápido en web; la app nativa se conserva |
 | Backend | **Supabase** (Auth, Postgres, Storage, Edge Functions) | Rápido, barato, sin servidores propios |
 | Reconocimiento de foto | **API de modelo con visión** vía Edge Function (Gemini o modelos gratuitos para el piloto; Claude como referencia, según el [prototipo](prototypes/photo-ai/)) | Identifica platos y estima porciones sin entrenar modelos |
 | Base nutricional | **USDA FoodData Central** + **Open Food Facts** (códigos de barras) | Gratuitas y amplias |
@@ -38,6 +38,7 @@ Precisión esperada: identificación buena; **porciones ±20–30 %**. Por eso l
 | Fase | Duración aprox. | Entregable |
 |---|---|---|
 | 0. Setup ✅ | 1 sem | Repo Expo, Supabase, auth, CI |
+| 0b. PWA y plataforma 📝 ([spec](specs/006-pwa-plataforma/)) | 2–3 sem | Monorepo, PWA con las funciones actuales, componentes estandarizados, seguridad, CI/CD |
 | 1. Diario manual 🟡 ([spec](specs/001-diario-manual/)) | 2 sem | Perfil, metas, búsqueda de alimentos, registro, resumen diario |
 | 2. Código de barras 🟡 ([spec](specs/002-codigo-barras/)) | 1 sem | Escaneo con Open Food Facts |
 | 3. Foto con IA 📝 ([spec](specs/003-foto-ia/)) | 2–3 sem | Captura, análisis, pantalla de confirmación |
